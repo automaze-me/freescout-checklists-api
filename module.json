@@ -1,0 +1,28 @@
+{
+    "name": "Checklists API",
+    "alias": "checklistsapi",
+    "description": "REST API endpoints and webhook events for checklist items. Companion to the API & Webhooks and Checklists modules.",
+    "version": "1.0.0",
+    "detailsUrl": "https://github.com/automaze-me/freescout-checklists-api",
+    "author": "Jörn Bungartz - automaze.me",
+    "authorUrl": "https://automaze.me",
+    "requiredAppVersion": "1.8.198",
+    "requiredModules": {
+        "apiwebhooks": "1.0.103",
+        "checklists": "1.0.15"
+    },
+    "latestVersionUrl": "https://raw.githubusercontent.com/automaze-me/freescout-checklists-api/refs/heads/main/module.json",
+    "latestVersionZipUrl": "https://github.com/automaze-me/freescout-checklists-api/releases/latest/download/ChecklistsApi.zip",
+    "license": "MIT",
+    "keywords": ["checklists", "api", "webhooks", "rest"],
+    "active": 0,
+    "order": 0,
+    "providers": [
+        "Modules\\ChecklistsApi\\Providers\\ChecklistsApiServiceProvider"
+    ],
+    "aliases": {},
+    "files": [
+        "start.php"
+    ],
+    "requires": []
+}

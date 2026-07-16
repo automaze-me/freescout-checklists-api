@@ -1,0 +1,26 @@
+{
+    "name": "automaze-me/freescout-checklists-api",
+    "description": "REST API endpoints and webhook events for FreeScout checklist items.",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Jörn Bungartz - automaze.me",
+            "homepage": "https://automaze.me"
+        }
+    ],
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Modules\\ChecklistsApi\\Providers\\ChecklistsApiServiceProvider"
+            ],
+            "aliases": {
+
+            }
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "Modules\\ChecklistsApi\\": ""
+        }
+    }
+}
