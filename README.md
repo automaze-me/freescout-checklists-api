@@ -194,6 +194,39 @@ their public extension points:
 * the `checklistItems` write parameter hooks the `api.conversation.find`
   filter (update) and the conversation-created actions (create).
 
+## Testing
+
+The module ships a PHPUnit feature suite (`Tests/`). It runs inside a FreeScout
+development installation with both companion modules installed — everything
+under test integrates with them, so there is no standalone setup. Tests are
+skipped when the companion modules are inactive.
+
+One-time setup, from the FreeScout root:
+
+1. Create the database of the `testing` connection (see `config/database.php`)
+   and point the `DB_TEST_HOST` / `DB_TEST_DATABASE` / `DB_TEST_USERNAME` /
+   `DB_TEST_PASSWORD` env vars at it in `.env`.
+2. Migrate it and activate the modules in it (the second migrate picks up the
+   module migrations in case the first one ran without active modules):
+
+   ```bash
+   DB_CONNECTION=testing php artisan migrate --force
+   mysql <test-db> -e "INSERT INTO modules (alias, active) VALUES ('apiwebhooks',1),('checklists',1),('checklistsapi',1);"
+   DB_CONNECTION=testing php artisan migrate --force
+   ```
+
+3. `php artisan config:clear` — a cached config overrides the `testing`
+   connection; the suite refuses to run in that case rather than touch the
+   live database.
+
+Run the suite:
+
+```bash
+vendor/bin/phpunit -c Modules/ChecklistsApi/phpunit.xml
+```
+
+Every test runs in a rolled-back transaction, so the test database stays clean.
+
 ## License
 
 [MIT](LICENSE) — © Jörn Bungartz, [automaze.me](https://automaze.me).
