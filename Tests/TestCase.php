@@ -74,7 +74,7 @@ abstract class TestCase extends CoreTestCase
         return factory(Mailbox::class)->create();
     }
 
-    protected function createConversation(Mailbox $mailbox = null)
+    protected function createConversation(?Mailbox $mailbox = null)
     {
         $mailbox = $mailbox ?: $this->createMailbox();
         $user = factory(User::class)->create();
@@ -98,7 +98,7 @@ abstract class TestCase extends CoreTestCase
         return $item;
     }
 
-    protected function createWebhook(array $events, array $mailboxes = null)
+    protected function createWebhook(array $events, ?array $mailboxes = null)
     {
         $webhook = new \Modules\ApiWebhooks\Entities\Webhook();
         $webhook->url = 'http://webhook.test/hook';
